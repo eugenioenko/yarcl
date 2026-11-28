@@ -47,6 +47,22 @@ const commands: Record<string, BrowserCommand<never[]>> = {
   }) as BrowserCommand<never[]>,
   mouseDown: (async (context) => context.page.mouse.down()) as BrowserCommand<never[]>,
   mouseUp: (async (context) => context.page.mouse.up()) as BrowserCommand<never[]>,
+  touchGesture: (async (context, from: Point, to: Point) => {
+    const start = await toPage(context, from);
+    const end = await toPage(context, to);
+    const session = await context.context.newCDPSession(context.page);
+    try {
+      await session.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [start] });
+      if (start.x !== end.x || start.y !== end.y) {
+        await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [end] });
+      }
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } finally {
+      await session.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+      await session.detach();
+    }
+  }) as BrowserCommand<never[]>,
   throttleCpu: (async (context) => {
     const rate = Number(process.env.TEST_CPU_THROTTLE);
     if (!rate) return;

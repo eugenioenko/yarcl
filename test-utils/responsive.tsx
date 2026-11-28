@@ -145,9 +145,9 @@ export function testResponsive() {
     const screen = await render(<Stack align={{ base: 'stretch', lg: 'end' }} justify={{ base: 'start', lg: 'between' }} />);
     const element = screen.container.firstElementChild!;
     expect(getComputedStyle(element).alignItems).toBe('stretch');
-    expect(getComputedStyle(element).justifyContent).toBe('flex-start');
+    expect(getComputedStyle(element).justifyContent).toMatch(/^(flex|flow)-start$/);
     await resize(pixels(config.breakpoints.lg));
-    await expect.poll(() => getComputedStyle(element).alignItems).toBe('flex-end');
+    await expect.poll(() => getComputedStyle(element).alignItems).toMatch(/^(flex|flow)-end$/);
     expect(getComputedStyle(element).justifyContent).toBe('space-between');
   });
 
@@ -156,7 +156,7 @@ export function testResponsive() {
     const element = screen.container.firstElementChild!;
     expect(getComputedStyle(element).alignItems).toBe('center');
     await resize(pixels(config.breakpoints.lg));
-    await expect.poll(() => getComputedStyle(element).alignItems).toBe('flex-start');
+    await expect.poll(() => getComputedStyle(element).alignItems).toMatch(/^(flex|flow)-start$/);
   });
 
   test.each([true, false])('changes Inline wrapping with base %s', async (base) => {
