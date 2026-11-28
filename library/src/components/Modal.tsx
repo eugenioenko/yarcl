@@ -39,7 +39,7 @@ export interface ModalProps {
   /** Called when the dialog opens or closes, including by Esc, the close button or a backdrop click. */
   onOpenChange?: (open: boolean) => void;
   /**
-   * Closes when the backdrop is clicked.
+   * Closes when a pointer press and release both occur on the backdrop.
    * @default true
    */
   closeOnBackdrop?: boolean;
@@ -76,8 +76,10 @@ function CloseIcon() {
 
 export function useModalDialog(open: boolean, setOpen: (open: boolean) => void, closeOnBackdrop = true) {
   const ref = useRef<HTMLDialogElement>(null);
+  const backdropPointer = useRef<{ id: number; released: boolean } | null>(null);
 
   useEffect(() => {
+    backdropPointer.current = null;
     const dialog = ref.current;
     if (!dialog) return;
     if (open && !dialog.open) {
@@ -93,6 +95,17 @@ export function useModalDialog(open: boolean, setOpen: (open: boolean) => void, 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      backdropPointer.current = event.button === 0 && event.target === dialog
+        ? { id: event.pointerId, released: false }
+        : null;
+    };
+    const handlePointerUp = (event: PointerEvent) => {
+      if (backdropPointer.current?.id === event.pointerId) {
+        backdropPointer.current.released = event.target === dialog;
+      }
+    };
+    const handlePointerCancel = () => { backdropPointer.current = null; };
     let composing = false;
     let composingEscape = false;
     let compositionTimer: ReturnType<typeof setTimeout> | undefined;
@@ -118,11 +131,17 @@ export function useModalDialog(open: boolean, setOpen: (open: boolean) => void, 
       if (composing || composingEscape) event.preventDefault();
       composingEscape = false;
     };
+    dialog.addEventListener('pointerdown', handlePointerDown, true);
+    dialog.addEventListener('pointerup', handlePointerUp, true);
+    dialog.addEventListener('pointercancel', handlePointerCancel, true);
     dialog.addEventListener('keydown', handleKeyDown, true);
     dialog.addEventListener('compositionstart', handleCompositionStart, true);
     dialog.addEventListener('compositionend', handleCompositionEnd, true);
     dialog.addEventListener('cancel', handleCancel);
     return () => {
+      dialog.removeEventListener('pointerdown', handlePointerDown, true);
+      dialog.removeEventListener('pointerup', handlePointerUp, true);
+      dialog.removeEventListener('pointercancel', handlePointerCancel, true);
       dialog.removeEventListener('keydown', handleKeyDown, true);
       dialog.removeEventListener('compositionstart', handleCompositionStart, true);
       dialog.removeEventListener('compositionend', handleCompositionEnd, true);
@@ -138,7 +157,9 @@ export function useModalDialog(open: boolean, setOpen: (open: boolean) => void, 
       if (event.target === event.currentTarget && open) setOpen(false);
     },
     onClick(event: MouseEvent<HTMLDialogElement>) {
-      if (closeOnBackdrop && event.target === event.currentTarget) setOpen(false);
+      const releasedOnBackdrop = backdropPointer.current?.released;
+      backdropPointer.current = null;
+      if (closeOnBackdrop && releasedOnBackdrop && event.target === event.currentTarget) setOpen(false);
     },
   };
 }
