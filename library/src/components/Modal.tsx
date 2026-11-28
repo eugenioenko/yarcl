@@ -102,7 +102,8 @@ export function useModalDialog(open: boolean, setOpen: (open: boolean) => void, 
     };
     const handlePointerUp = (event: PointerEvent) => {
       if (backdropPointer.current?.id === event.pointerId) {
-        backdropPointer.current.released = event.target === dialog;
+        backdropPointer.current.released = event.target === dialog &&
+          dialog.ownerDocument.elementFromPoint(event.clientX, event.clientY) === dialog;
       }
     };
     const handlePointerCancel = () => { backdropPointer.current = null; };

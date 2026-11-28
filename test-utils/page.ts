@@ -271,6 +271,10 @@ export const page = {
     down: () => typed.mouseDown(),
     up: () => typed.mouseUp(),
   },
+  touch: {
+    tap: (x: number, y: number) => typed.touchGesture({ x, y }, { x, y }),
+    drag: (from: { x: number; y: number }, to: { x: number; y: number }) => typed.touchGesture(from, to),
+  },
   emulateMedia: (options: Record<string, unknown>) => typed.emulateMedia(options),
   throttleCpu: () => typed.throttleCpu(),
   waitForTimeout: (ms: number) => sleep(ms),

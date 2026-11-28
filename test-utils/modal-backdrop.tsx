@@ -71,6 +71,31 @@ export function testModalBackdrop() {
       expect(document.activeElement?.textContent).toBe('Open editor');
     });
 
+    test(`a short touch drag from the backdrop into a ${kind} keeps it open despite pointer capture`, async () => {
+      const { dialog, changed, inside } = await openEditor();
+      const box = dialog.getBoundingClientRect();
+      const edge = kind === 'left drawer' ? box.right : box.left;
+      const direction = kind === 'left drawer' ? -1 : 1;
+      let captured = false;
+      let releaseTarget: EventTarget | null = null;
+      dialog.addEventListener('pointerup', (event) => {
+        captured = dialog.hasPointerCapture(event.pointerId);
+        releaseTarget = event.target;
+      }, { once: true });
+      await page.touch.drag({ x: edge - direction * 2, y: inside.y }, { x: edge + direction * 2, y: inside.y });
+      expect(captured).toBe(true);
+      expect(releaseTarget).toBe(dialog);
+      expect(dialog.open).toBe(true);
+      expect(changed).not.toHaveBeenCalled();
+    });
+
+    test(`a normal backdrop tap closes a ${kind}`, async () => {
+      const { dialog, changed, outside } = await openEditor();
+      await page.touch.tap(outside.x, outside.y);
+      await expect.poll(() => dialog.open).toBe(false);
+      expect(changed).toHaveBeenCalledExactlyOnceWith(false);
+    });
+
     if (kind !== 'command palette') test(`a ${kind} with backdrop dismissal disabled stays open`, async () => {
       const { dialog, changed, outside } = await openEditor(false);
       await page.mouse.click(outside.x, outside.y);
