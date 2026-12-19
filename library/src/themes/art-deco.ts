@@ -70,5 +70,5 @@ export const artDeco = defineConfig({
     Dialog: { radius: 'square', slots: { root: { border: 'double', borderWidth: 'frame' }, header: { textStyle: 'heading' } } },
     Drawer: { size: 'sm', slots: { root: { border: 'double', borderWidth: 'frame' } } },
   },
-  defaults: { ...defaults.defaults, radius: 'square', padding: 'lg', gap: 'md' },
+  defaults: { ...defaults.defaults, radius: 'square', gap: 'md' },
 }) satisfies ThemeContract;

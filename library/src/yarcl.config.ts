@@ -149,7 +149,7 @@ export default defineConfig({
     labelStyle: 'label',
     helperStyle: 'caption',
     gap: 'md',
-    padding: 'lg',
+    padding: 'md',
     floatingShadow: 'md',
     density: 'comfortable',
     softVariant: 'soft',

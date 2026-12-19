@@ -63,5 +63,5 @@ export const vermeer = defineConfig({
     Table: { slots: { header: { textStyle: 'label', background: 'tint' } } },
     Dialog: { radius: 'xl', slots: { header: { textStyle: 'heading' } } },
   },
-  defaults: { ...defaults.defaults, radius: 'md', padding: 'lg', gap: 'md' },
+  defaults: { ...defaults.defaults, radius: 'md', gap: 'md' },
 }) satisfies ThemeContract;

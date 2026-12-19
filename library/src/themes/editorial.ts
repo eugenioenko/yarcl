@@ -57,5 +57,5 @@ export const editorial = defineConfig({
     Table: { slots: { header: { textStyle: 'label' } } },
     Dialog: { slots: { header: { textStyle: 'subheading' }, footer: { background: 'tint', padding: 'md' } } },
   },
-  defaults: { ...defaults.defaults, radius: 'square', padding: 'lg', gap: 'md', floatingShadow: 'md' },
+  defaults: { ...defaults.defaults, radius: 'square', gap: 'md', floatingShadow: 'md' },
 }) satisfies ThemeContract;

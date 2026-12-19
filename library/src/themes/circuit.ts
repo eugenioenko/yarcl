@@ -63,5 +63,5 @@ export const circuit = defineConfig({
     Tabs: { slots: { trigger: { textStyle: 'label' } } },
     Dialog: { slots: { footer: { background: 'tint', padding: 'md' } } },
   },
-  defaults: { ...defaults.defaults, radius: 'sm', padding: 'lg', gap: 'md' },
+  defaults: { ...defaults.defaults, radius: 'sm', gap: 'md' },
 }) satisfies ThemeContract;

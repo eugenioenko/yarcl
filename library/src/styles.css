@@ -1669,10 +1669,12 @@ button.yarcl-stepper-entry:not(:disabled):hover .yarcl-stepper-indicator {
 /* Listbox, Menu, Select, Combobox */
 
 .yarcl-listbox {
+  --yarcl-listbox-padding: calc(var(--yarcl-px) / 2);
+  --yarcl-option-padding: calc(var(--yarcl-px) - var(--yarcl-listbox-padding));
   display: flex;
   flex-direction: column;
   min-width: calc(var(--yarcl-h) * 4);
-  padding: calc(var(--yarcl-px) / 4);
+  padding: var(--yarcl-listbox-padding);
   overflow-y: auto;
   font-size: var(--yarcl-fs);
 }
@@ -1685,7 +1687,7 @@ button.yarcl-stepper-entry:not(:disabled):hover .yarcl-stepper-indicator {
   box-sizing: border-box;
   width: 100%;
   min-height: calc(var(--yarcl-h) - var(--yarcl-px) / 2);
-  padding: 0 calc(var(--yarcl-px) * 0.75);
+  padding: 0 var(--yarcl-option-padding);
   font: inherit;
   text-align: left;
   color: inherit;
@@ -1731,12 +1733,12 @@ button.yarcl-stepper-entry:not(:disabled):hover .yarcl-stepper-indicator {
 
 .yarcl-listbox-separator {
   height: var(--yarcl-border-width);
-  margin: calc(var(--yarcl-px) / 4) calc(var(--yarcl-px) / -4);
+  margin: calc(var(--yarcl-px) / 4) calc(-1 * var(--yarcl-listbox-padding));
   background: var(--yarcl-neutral-border);
 }
 
 .yarcl-listbox-message {
-  padding: calc(var(--yarcl-px) / 2) calc(var(--yarcl-px) * 0.75);
+  padding: calc(var(--yarcl-px) / 2) var(--yarcl-option-padding);
   color: var(--yarcl-neutral-muted);
 }
 
@@ -2071,6 +2073,7 @@ html:has(.yarcl-modal:modal) {
 }
 
 .yarcl-command-palette-list {
+  --yarcl-listbox-padding: calc(var(--yarcl-px) / 4);
   gap: calc(var(--yarcl-px) / 4);
   max-height: min(24rem, 60dvh);
   overscroll-behavior: contain;
