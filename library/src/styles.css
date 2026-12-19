@@ -3272,7 +3272,7 @@ html:has(.yarcl-modal:modal) {
 
 .yarcl-date-picker-grid {
   border-collapse: separate;
-  border-spacing: 0 calc(var(--yarcl-border-width) * 2);
+  border-spacing: calc(var(--yarcl-gap) / 4);
 }
 
 .yarcl-date-picker-grid th {
