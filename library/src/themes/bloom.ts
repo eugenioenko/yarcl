@@ -69,5 +69,5 @@ export const bloom = defineConfig({
     Select: { radius: 'rounded' },
     Combobox: { radius: 'rounded' },
   },
-  defaults: { ...defaults.defaults, radius: 'lg', padding: 'lg', gap: 'md' },
+  defaults: { ...defaults.defaults, radius: 'lg', gap: 'md' },
 }) satisfies ThemeContract;

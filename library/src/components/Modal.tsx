@@ -226,15 +226,15 @@ export function Modal({
                   <h2 id={titleId} className={cx('yarcl-modal-title', typeClass(config.typography.headings.h2))}>
                     {title}
                   </h2>
-                  {description != null && (
-                    <p id={descriptionId} className="yarcl-modal-description">
-                      {description}
-                    </p>
-                  )}
+                  <button type="button" className="yarcl-modal-close" aria-label={closeLabel ?? config.labels.close} onClick={() => setOpen(false)}>
+                    <CloseIcon />
+                  </button>
                 </div>
-                <button type="button" className="yarcl-modal-close" aria-label={closeLabel ?? config.labels.close} onClick={() => setOpen(false)}>
-                  <CloseIcon />
-                </button>
+                {description != null && (
+                  <p id={descriptionId} className="yarcl-modal-description">
+                    {description}
+                  </p>
+                )}
               </div>
               {children != null && <div data-part="body" className={cx('yarcl-modal-body', bodySlot)}>{children}</div>}
               {footer != null && <div data-part="footer" className={cx('yarcl-modal-footer', footerSlot)}>{footer}</div>}

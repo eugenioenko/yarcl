@@ -190,8 +190,9 @@ const iso = (date: Date) => format(date, 'yyyy-MM-dd');
 
 /**
  * Picks a day or a range of days from a calendar popover. Built on {@link Popover}, with dates handled by date-fns.
- * The trigger shares the size scale with {@link Input}. Picked days use `variant`, days inside a range use
- * `defaults.softVariant`. The calendar follows the WAI-ARIA date picker dialog pattern. Works inside a {@link Field}.
+ * The trigger shares the size scale with {@link Input}. The calendar uses `config.defaults.size`.
+ * Picked days use `variant`. Days inside a range use `defaults.softVariant`.
+ * The calendar follows the WAI-ARIA date picker dialog pattern. Works inside a {@link Field}.
  *
  * @example
  * ```tsx
@@ -329,7 +330,7 @@ export function DatePicker(props: DatePickerProps) {
   const show = (date: Date) => format(date, displayFormat, { locale });
   const display = from ? (range && to ? `${show(from)} – ${show(to)}` : show(from)) : null;
   const labelled = field != null || rest['aria-label'] != null || rest['aria-labelledby'] != null;
-  const s = size ?? own.size;
+  const triggerSize = size ?? own.size;
   const hidden = value == null ? '' : range ? `${from ? iso(from) : ''}/${to ? iso(to) : ''}` : from ? iso(from) : '';
 
   return (
@@ -338,7 +339,7 @@ export function DatePicker(props: DatePickerProps) {
         <Popover.Trigger>
           <button
             type="button"
-            className={cx('yarcl-input yarcl-select yarcl-date-picker', sizeClass(s, 'DatePicker'), radiusClass(radius ?? own.radius, s), colorClass(color ?? own.color), className)}
+            className={cx('yarcl-input yarcl-select yarcl-date-picker', sizeClass(triggerSize, 'DatePicker'), radiusClass(radius ?? own.radius, triggerSize), colorClass(color ?? own.color), className)}
             {...rest}
             ref={mergedRef}
             aria-describedby={cx(labelled && display && valueId, rest['aria-describedby']) || undefined}
@@ -352,7 +353,7 @@ export function DatePicker(props: DatePickerProps) {
         <Popover.Content
           aria-label={labels.dialog}
           initialFocus={cellRef}
-          className={cx('yarcl-date-picker-panel', sizeClass(s, 'DatePicker'), colorClass(color ?? own.color))}
+          className={cx('yarcl-date-picker-panel', sizeClass(), colorClass(color ?? own.color))}
         >
           <div className="yarcl-date-picker-header">
             <button
@@ -381,7 +382,7 @@ export function DatePicker(props: DatePickerProps) {
             role="grid"
             aria-labelledby={titleId}
             aria-multiselectable={range || undefined}
-            className={cx('yarcl-date-picker-grid', radiusClass(radius ?? own.radius, s))}
+            className={cx('yarcl-date-picker-grid', radiusClass(radius ?? own.radius))}
             onKeyDown={onGridKeyDown}
             onMouseLeave={() => setHovered(null)}
           >
