@@ -1942,6 +1942,7 @@ html:has(.yarcl-modal:modal) {
 .yarcl-modal-content {
   display: flex;
   flex-direction: column;
+  gap: calc(var(--yarcl-gap) * 1.5);
   max-height: inherit;
   height: 100%;
 }
@@ -1954,15 +1955,17 @@ html:has(.yarcl-modal:modal) {
 
 .yarcl-modal-header {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--yarcl-gap);
+  flex-direction: column;
+  gap: calc(var(--yarcl-gap) / 4);
   padding-top: var(--yarcl-padding);
+  overflow-wrap: anywhere;
 }
 
 .yarcl-modal-heading {
-  display: grid;
-  gap: calc(var(--yarcl-gap) / 4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--yarcl-gap);
 }
 
 .yarcl-modal-title {
@@ -1977,7 +1980,6 @@ html:has(.yarcl-modal:modal) {
 .yarcl-modal-body {
   flex: 1;
   min-height: 0;
-  margin-top: var(--yarcl-gap);
   overflow-y: auto;
 }
 
@@ -1989,8 +1991,7 @@ html:has(.yarcl-modal:modal) {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: calc(var(--yarcl-gap) / 2);
-  margin-top: var(--yarcl-gap);
+  gap: var(--yarcl-gap);
 }
 
 .yarcl-modal-close,
@@ -2007,6 +2008,10 @@ html:has(.yarcl-modal:modal) {
   border: 0;
   border-radius: var(--yarcl-r);
   cursor: pointer;
+}
+
+.yarcl-modal-close {
+  margin-inline-end: calc(var(--yarcl-icon) / -2);
 }
 
 .yarcl-modal-close:hover,
