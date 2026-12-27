@@ -65,5 +65,5 @@ export const studio = defineConfig({
     Dialog: { radius: 'xl', slots: { header: { textStyle: 'heading' } } },
     Table: { slots: { header: { textStyle: 'label' } } },
   },
-  defaults: { ...defaults.defaults, radius: 'md', padding: 'lg', gap: 'md' },
+  defaults: { ...defaults.defaults, radius: 'md', gap: 'md' },
 }) satisfies ThemeContract;

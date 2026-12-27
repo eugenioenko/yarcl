@@ -67,5 +67,5 @@ export const cyberpunk = defineConfig({
     Dialog: { radius: 'md', slots: { root: { shadow: 'lg' }, header: { textStyle: 'heading' } } },
     Drawer: { size: 'sm', slots: { root: { shadow: 'md' } } },
   },
-  defaults: { ...defaults.defaults, radius: 'sm', padding: 'lg', gap: 'md' },
+  defaults: { ...defaults.defaults, radius: 'sm', gap: 'md' },
 }) satisfies ThemeContract;

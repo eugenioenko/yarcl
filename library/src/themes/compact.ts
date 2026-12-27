@@ -60,5 +60,5 @@ export const compact = defineConfig({
     headings: { h1: 'display', h2: 'heading', h3: 'heading', h4: 'subheading', h5: 'subheading', h6: 'label' },
   },
   focusRing: { width: '2px', offset: '1px', color: 'info' },
-  defaults: { ...defaults.defaults, radius: 'sm', padding: 'lg', gap: 'md', density: 'compact' },
+  defaults: { ...defaults.defaults, radius: 'sm', gap: 'md', density: 'compact' },
 }) satisfies ThemeContract;

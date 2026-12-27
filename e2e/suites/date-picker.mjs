@@ -23,6 +23,7 @@ export default async function ({ page, check, focused }) {
   check('trigger aria-expanded', (await trigger.getAttribute('aria-expanded')) === 'true');
   const grid = dialog.getByRole('grid', { name: 'September 2026' });
   check('grid labelled by month', await grid.isVisible());
+  const dayHeight = await grid.locator('.yarcl-date-picker-day').first().evaluate((el) => el.offsetHeight);
   check('month buttons labelled', (await dialog.getByRole('button', { name: 'Previous month' }).count()) === 1 && (await dialog.getByRole('button', { name: 'Next month' }).count()) === 1);
   check('weekday headers', (await grid.getByRole('columnheader').allInnerTexts()).join() === 'Su,Mo,Tu,We,Th,Fr,Sa');
   check('selected day focused on open', await poll(async () => (await active()) === 'Tuesday, September 15th, 2026'));
@@ -109,11 +110,13 @@ export default async function ({ page, check, focused }) {
 
   // Locale and today
   const termin = page.getByRole('button', { name: 'Termin (German)', includeHidden: true });
+  check('small trigger is shorter than the default trigger', (await termin.boundingBox()).height < (await trigger.boundingBox()).height);
   await termin.click();
   const german = page.getByRole('dialog', { name: 'Datum wählen' });
   check('localized dialog and month buttons', await german.getByRole('button', { name: 'Nächster Monat' }).isVisible());
   check('localized week starts on Monday', (await german.getByRole('columnheader').first().innerText()) === 'Mo');
   const today = german.locator('[aria-current="date"]');
+  check('small trigger keeps the default calendar cell height', (await today.evaluate((el) => el.offsetHeight)) === dayHeight);
   check('today is marked and focused when empty', (await today.count()) === 1 && (await poll(() => focused(today))));
   await page.keyboard.press('Enter');
   const expected = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });

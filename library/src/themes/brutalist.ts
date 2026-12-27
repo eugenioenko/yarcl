@@ -66,5 +66,5 @@ export const brutalist = defineConfig({
     Table: { slots: { header: { textStyle: 'label' } } },
     Dialog: { slots: { footer: { background: 'tint', padding: 'md' } } },
   },
-  defaults: { ...defaults.defaults, radius: 'md', padding: 'lg', floatingShadow: 'md' },
+  defaults: { ...defaults.defaults, radius: 'md', floatingShadow: 'md' },
 }) satisfies ThemeContract;
